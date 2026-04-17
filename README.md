@@ -1,20 +1,22 @@
-# Content Generator — AI Video & Content Platform (InVideo Alternative)
+# Content Generator — AI Video Platform (InVideo Alternative)
 
-> Research-backed AI-powered platform to generate professional videos, shorts, ads, and social content from text — built for the Indian market and global creators.
+> Professional AI-powered video generator with **Magic Editor** — the standout feature of InVideo. Built with strong focus on the Indian market.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+**Current Status**: Core engine + Magic Editor + Auto Captions working ✅
+
 ---
 
-## Project Overview
+## Current Capabilities (v0.2)
 
-This project aims to build a full-featured AI content generator similar to **InVideo**, with strong focus on:
-- Indian languages and creator economy
-- Fast text-to-video generation
-- Powerful natural language editing ("Magic Box")
-- Cost-effective architecture
+- **AI Orchestrator** — Prompt → Professional script + scene breakdown (real LLM supported)
+- **Magic Editor** — Edit videos using natural language ("Make scene 2 more dramatic")
+- **Auto Captions** — Professional subtitles generated automatically
+- **Video Composer** — High-quality output with MoviePy + FFmpeg
+- Full FastAPI backend
 
-**See [REPORT.md](./REPORT.md)** for complete competitive analysis of all platforms (global + Indian) and detailed development guide.
+**See [REPORT.md](./REPORT.md)** for full competitive analysis + development roadmap.
 
 ---
 
@@ -68,33 +70,19 @@ See detailed architecture diagram and tech stack in the Research Report.
 
 ---
 
-## Getting Started (Development)
-
-### Prerequisites
-- Python 3.11+
-- Node.js 20+
-- FFmpeg installed
-- API keys for OpenAI/Anthropic, ElevenLabs (or open alternatives)
-
-### Quick Setup
+## Quick Start
 
 ```bash
-# Backend (Python)
-cd src
-python -m venv venv
-source venv/bin/activate
+# 1. Setup
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 
-# Frontend
-cd web
-npm install
-npm run dev
-```
+# 2. Run the full demo (Magic Editor + Captions)
+python examples/generate_video.py "How Indian creators are building million-dollar businesses with AI"
 
-### Run Example (CLI)
-
-```bash
-python examples/generate_video.py "Create a 30 second YouTube Short about the benefits of AI for Indian small businesses"
+# 3. Start the API server
+uvicorn src.web.main:app --reload
 ```
 
 ---

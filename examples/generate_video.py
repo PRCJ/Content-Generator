@@ -1,62 +1,81 @@
 #!/usr/bin/env python3
 """
-Simple CLI example to generate a video project using the Content Generator.
+Content Generator — Full Demo
+Demonstrates the complete InVideo-like workflow:
+1. Prompt → Professional Video Plan (Orchestrator)
+2. Magic Editor — Edit with natural language
+3. Final video with auto-captions
 """
 
 import sys
 import asyncio
 from pathlib import Path
 
-# Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.core.orchestrator import create_mock_project
+from src.core.orchestrator import generate_project
 from src.core.models import Platform, VideoStyle
+from src.core.magic_editor import edit_project
 from src.video.composer import VideoComposer
 
 
 async def main():
     if len(sys.argv) < 2:
-        print("Usage: python examples/generate_video.py \"Your video idea here\"")
-        print("\nExample:")
-        print("  python examples/generate_video.py \"How AI is changing content creation in India\"")
-        sys.exit(1)
+        prompt = "How Indian creators are building million-dollar businesses with AI in 2026"
+    else:
+        prompt = " ".join(sys.argv[1:])
     
-    user_prompt = " ".join(sys.argv[1:])
+    print("\n" + "="*65)
+    print("   CONTENT GENERATOR — AI Video Platform (InVideo Alternative)")
+    print("="*65)
+    print(f"\n🎯 Prompt: {prompt}\n")
     
-    print("=" * 60)
-    print("CONTENT GENERATOR - AI Video Creator")
-    print("=" * 60)
-    print(f"\nPrompt: {user_prompt}\n")
-    
-    # Step 1: Orchestrate (create structured project)
-    print("[1/3] Generating script and scene plan with AI Orchestrator...")
-    project = create_mock_project(
-        user_prompt,
+    # === STEP 1: Generate structured video plan ===
+    print("📝 [1/4] AI Orchestrator creating professional video plan...")
+    project = generate_project(
+        prompt,
         platform=Platform.YOUTUBE_SHORT,
         style=VideoStyle.VIBRANT,
-        duration=45
+        duration=45,
+        language="en"
     )
-    print(f"      → Created '{project.title}' with {len(project.scenes)} scenes")
+    print(f"    ✓ Title: {project.title}")
+    print(f"    ✓ {len(project.scenes)} scenes • ~{project.target_duration}s")
     
-    # Step 2: (Future) Generate audio + fetch/generate visuals
-    print("[2/3] Preparing audio narration and visuals (TTS + Stock/GenAI)...")
-    print("      → (Using mock for now. Integrate ElevenLabs + Pexels/Kling here)")
+    # === STEP 2: Demonstrate Magic Editor (the killer feature) ===
+    print("\n✨ [2/4] Magic Editor — Applying natural language edits...")
     
-    # Step 3: Compose final video
-    print("[3/3] Composing final video with MoviePy + FFmpeg...")
+    # Example edit commands (like InVideo Magic Box)
+    edits = [
+        "Make scene 2 more dramatic with slow zoom",
+        "Change the voice to a confident Indian female",
+    ]
+    
+    for edit_cmd in edits:
+        result = edit_project(project, edit_cmd)
+        project = result["project"]
+        if result["changes"]:
+            print(f"    → {result['changes'][0]}")
+    
+    # === STEP 3: Compose final video with captions ===
+    print("\n🎬 [3/4] Composing final video + auto-generated captions...")
     composer = VideoComposer(output_dir="outputs")
-    output = composer.compose_from_stock(project)
+    output_path = composer.compose(project, add_captions=True)
     
-    print("\n" + "=" * 60)
-    print("SUCCESS! Video generated.")
-    print(f"Output: {output}")
-    print("=" * 60)
-    print("\nNext steps:")
-    print("  - Integrate real TTS (ElevenLabs / Sarvam)")
-    print("  - Add stock footage search (Pexels API)")
-    print("  - Implement Magic Editor with LangGraph")
-    print("  - Add beautiful React frontend")
+    print(f"\n✅ [4/4] SUCCESS!")
+    print("="*65)
+    print(f"📁 Output: {output_path}")
+    print("\nFeatures demonstrated:")
+    print("  • Intelligent scene planning with visual prompts")
+    print("  • Magic Editor (natural language video editing)")
+    print("  • Professional auto-captions (InVideo style)")
+    print("  • Platform-optimized output (YouTube Shorts)")
+    
+    print("\nNext level features to add:")
+    print("  - Real ElevenLabs/Sarvam TTS voiceover")
+    print("  - Pexels + AI image/video generation")
+    print("  - Full Magic Box chat interface")
+    print("="*65 + "\n")
 
 
 if __name__ == "__main__":
