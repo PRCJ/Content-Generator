@@ -1,0 +1,5178 @@
+{
+  "info": {
+    "_postman_id": "442a0808-add6-4244-a1cd-b248a23e84b4",
+    "name": "Buzzit.in",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50778337"
+  },
+  "item": [
+    {
+      "name": "post and reel upload",
+      "item": [
+        {
+          "name": "Reel upload",
+          "item": [
+            {
+              "name": "init",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "retry123"
+                  },
+                  {
+                    "key": "authtoken",
+                    "value": "{{YOUR_SESSION_TOKEN}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"file_name\": \"dance_video.mp4\",\n  \"file_size\": 52428800,\n  \"mime_type\": \"video/mp4\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://secure.buzzit.in/api/post/upload/init",
+                  "protocol": "https",
+                  "host": [
+                    "secure",
+                    "buzzit",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "post",
+                    "upload",
+                    "init"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "part-url",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "retry123"
+                  },
+                  {
+                    "key": "authtoken",
+                    "value": "{{YOUR_SESSION_TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://secure.buzzit.in/api/post/upload/part-url?upload_id=S3_UPLOAD_ID&key=S3_KEY&part_number=1",
+                  "protocol": "https",
+                  "host": [
+                    "secure",
+                    "buzzit",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "post",
+                    "upload",
+                    "part-url"
+                  ],
+                  "query": [
+                    {
+                      "key": "upload_id",
+                      "value": "S3_UPLOAD_ID"
+                    },
+                    {
+                      "key": "key",
+                      "value": "S3_KEY"
+                    },
+                    {
+                      "key": "part_number",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "complete",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "retry123"
+                  },
+                  {
+                    "key": "authtoken",
+                    "value": "{{YOUR_SESSION_TOKEN}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"upload_id\": \"S3_UPLOAD_ID\",\n  \"key\": \"S3_KEY\",\n  \"parts\": [\n    {\"PartNumber\": 1, \"ETag\": \"ETAG_FROM_S3_CHUNCK_1\"},\n    {\"PartNumber\": 2, \"ETag\": \"ETAG_FROM_S3_CHUNCK_2\"}\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://secure.buzzit.in/api/post/upload/complete",
+                  "protocol": "https",
+                  "host": [
+                    "secure",
+                    "buzzit",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "post",
+                    "upload",
+                    "complete"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "confirm",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "retry123"
+                  },
+                  {
+                    "key": "authtoken",
+                    "value": "{{YOUR_SESSION_TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "type": "text",
+                      "key": "video_key",
+                      "value": "S3_KEY"
+                    },
+                    {
+                      "type": "text",
+                      "key": "description",
+                      "value": "Final published video"
+                    },
+                    {
+                      "type": "text",
+                      "key": "type",
+                      "value": "reel"
+                    },
+                    {
+                      "type": "file",
+                      "key": "thumbnail",
+                      "src": "/path/to/thumb.jpg"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://secure.buzzit.in/api/post/upload/confirm",
+                  "protocol": "https",
+                  "host": [
+                    "secure",
+                    "buzzit",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "post",
+                    "upload",
+                    "confirm"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "status",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "retry123"
+                  },
+                  {
+                    "key": "authtoken",
+                    "value": "{{YOUR_SESSION_TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://secure.buzzit.in/api/post/upload/status/?POST_ID",
+                  "protocol": "https",
+                  "host": [
+                    "secure",
+                    "buzzit",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "post",
+                    "upload",
+                    "status",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "POST_ID",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "generate-upload-url",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "retry123"
+                  },
+                  {
+                    "key": "authtoken",
+                    "value": "{{YOUR_SESSION_TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://secure.buzzit.in/api/post/generate-upload-url?file_name=test.mp4&content_type=video/mp4",
+                  "protocol": "https",
+                  "host": [
+                    "secure",
+                    "buzzit",
+                    "in"
+                  ],
+                  "path": [
+                    "api",
+                    "post",
+                    "generate-upload-url"
+                  ],
+                  "query": [
+                    {
+                      "key": "file_name",
+                      "value": "test.mp4"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "video/mp4"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "addPost_Feed_Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "description",
+                  "value": "Hello world! @123 #cool"
+                },
+                {
+                  "type": "text",
+                  "key": "type",
+                  "value": "text"
+                },
+                {
+                  "type": "text",
+                  "key": "can_comment",
+                  "value": "1"
+                },
+                {
+                  "type": "text",
+                  "key": "hashtags",
+                  "value": "cool"
+                },
+                {
+                  "type": "text",
+                  "key": "mentioned_user_ids",
+                  "value": "123"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/addPost_Feed_Text",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "addPost_Feed_Text"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addPost_Feed_Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "type": "text",
+                  "key": "description",
+                  "value": "Check out this photo"
+                },
+                {
+                  "type": "text",
+                  "key": "type",
+                  "value": "image"
+                },
+                {
+                  "type": "file",
+                  "key": "file",
+                  "src": "/path/to/image.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/addPost_Feed_Image",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "addPost_Feed_Image"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addPost_Feed_Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "type": "text",
+                  "key": "description",
+                  "value": "My new video"
+                },
+                {
+                  "type": "text",
+                  "key": "type",
+                  "value": "video"
+                },
+                {
+                  "type": "file",
+                  "key": "video",
+                  "src": "/path/to/video.mp4"
+                },
+                {
+                  "type": "file",
+                  "key": "thumbnail",
+                  "src": "/path/to/thumb.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/addPost_Feed_Video",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "addPost_Feed_Video"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "checkUsernameAvailability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "username",
+                  "value": "user123456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/checkUsernameAvailability",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "checkUsernameAvailability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "checkEmailAvailability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_email",
+                  "value": "john@example.com"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/checkEmailAvailability",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "checkEmailAvailability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "checkMobileAvailability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_mobile_no",
+                  "value": "1234567890"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/checkMobileAvailability",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "checkMobileAvailability"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "updateLastUsedAt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/updateLastUsedAt",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "updateLastUsedAt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchUserDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "92"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/fetchUserDetails",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "fetchUserDetails"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateUserDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "type": "text",
+                  "key": "fullname",
+                  "value": "John Smith"
+                },
+                {
+                  "type": "text",
+                  "key": "username",
+                  "value": "jsmith99"
+                },
+                {
+                  "type": "text",
+                  "key": "bio",
+                  "value": "New bio description"
+                },
+                {
+                  "type": "text",
+                  "key": "user_email",
+                  "value": "john@example.com"
+                },
+                {
+                  "type": "file",
+                  "key": "profile_photo",
+                  "src": "/path/to/photo.jpg"
+                },
+                {
+                  "type": "text",
+                  "key": "is_public",
+                  "value": "1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/updateUserDetails",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "updateUserDetails"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addUserLink",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "title",
+                  "value": "My Website"
+                },
+                {
+                  "type": "text",
+                  "key": "url",
+                  "value": "https://example.com"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/addUserLink",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "addUserLink"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "editeUserLink",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "link_id",
+                  "value": "12"
+                },
+                {
+                  "type": "text",
+                  "key": "title",
+                  "value": "Updated Site"
+                },
+                {
+                  "type": "text",
+                  "key": "url",
+                  "value": "https://updated.com"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/editeUserLink",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "editeUserLink"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteUserLink",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "link_id",
+                  "value": "12"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/deleteUserLink",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "deleteUserLink"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "switchPublicPrivateProfile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "is_public",
+                  "value": "1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/switchPublicPrivateProfile",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "switchPublicPrivateProfile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "searchUsers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "keyword",
+                  "value": ""
+                },
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/searchUsers",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "searchUsers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "follow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/followUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "followUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unFollow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/unFollowUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "unFollowUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "acceptFollowRequest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/acceptFollowRequest",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "acceptFollowRequest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "rejectFollowRequest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/rejectFollowRequest",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "rejectFollowRequest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMyFollowers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "type": "text",
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/fetchMyFollowers",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "fetchMyFollowers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchUserFollowers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "456"
+                },
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "type": "text",
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/fetchUserFollowers",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "fetchUserFollowers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMyFollowings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                },
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "type": "text",
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/fetchMyFollowings",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "fetchMyFollowings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "blockUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/blockUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "blockUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unBlockUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/unBlockUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "unBlockUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMyBlockedUsers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/fetchMyBlockedUsers",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "fetchMyBlockedUsers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reportUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "3"
+                },
+                {
+                  "type": "text",
+                  "key": "reason",
+                  "value": "Spam"
+                },
+                {
+                  "type": "text",
+                  "key": "description",
+                  "value": "User is posting spam content"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/reportUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "reportUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reportGroup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "conversation_id",
+                  "value": "CHAT_ID"
+                },
+                {
+                  "type": "text",
+                  "key": "group_name",
+                  "value": "FunGroup"
+                },
+                {
+                  "type": "text",
+                  "key": "reason",
+                  "value": "Harassment"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/reportGroup",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "reportGroup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logOutUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/logOutUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "logOutUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteMyAccount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/deleteMyAccount",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "deleteMyAccount"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "reward & points",
+      "item": [
+        {
+          "name": "fetchUserPoints",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "92"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/user/fetchUserPoints",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "user",
+                "fetchUserPoints"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "convertPointsToCoins",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "points",
+                  "value": "500"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/convertPointsToCoins",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "convertPointsToCoins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "dailyCheckIn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/dailyCheckIn",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "dailyCheckIn"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateWatchTime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"seconds\": 600}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/updateWatchTime",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "updateWatchTime"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "watchAdReward",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/watchAdReward",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "watchAdReward"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMyPoints",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/fetchMyPoints",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "fetchMyPoints"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "referral install",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "referral_code",
+                  "value": "INVITE123"
+                },
+                {
+                  "type": "text",
+                  "key": "device_id",
+                  "value": "UNIQUE_DEVICE_ID"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/referral/install",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "referral",
+                "install"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "my-referrals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"limit\": 10, \"offset\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/referral/my-referrals",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "referral",
+                "my-referrals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sendGift",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "123"
+                },
+                {
+                  "type": "text",
+                  "key": "gift_id",
+                  "value": "5"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/sendGift",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "sendGift"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "submitWithdrawalRequest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/submitWithdrawalRequest",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "submitWithdrawalRequest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMyWithdrawalRequest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "type": "text",
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/fetchMyWithdrawalRequest",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "fetchMyWithdrawalRequest"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "buyCoins",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "coin_package_id",
+                  "value": "2"
+                },
+                {
+                  "type": "text",
+                  "key": "purchased_at",
+                  "value": "2026-04-28"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/buyCoins",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "buyCoins"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Boost",
+      "item": [
+        {
+          "name": "fetchBoostPackages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/fetchBoostPackages",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "fetchBoostPackages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createBoost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"post_id\": 123,\n  \"boost_package_id\": 1,\n  \"total_amount\": 500,\n  \"payment_gateway\": \"cashfree\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/createBoost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "createBoost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/fetchMyBoosts",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "fetchMyBoosts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchBoostInsights",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/fetchBoostInsights?boost_id=45",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "fetchBoostInsights"
+              ],
+              "query": [
+                {
+                  "key": "boost_id",
+                  "value": "45"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "recordImpression",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "boost_id",
+                  "value": "45"
+                },
+                {
+                  "type": "text",
+                  "key": "impression_type",
+                  "value": "view"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/recordImpression",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "recordImpression"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateBoostStatus",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "boost_id",
+                  "value": "123"
+                },
+                {
+                  "type": "text",
+                  "key": "action",
+                  "value": "pause"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/updateBoostStatus",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "updateBoostStatus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "checkEligibility",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "post_id",
+                  "value": "456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/boost/checkEligibility",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "boost",
+                "checkEligibility"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"order_id\": \"ORDER_ID\", \"tx_status\": \"SUCCESS\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/payment/cashfree/webhook",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "payment",
+                "cashfree",
+                "webhook"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Agency",
+      "item": [
+        {
+          "name": "getAgencyDashboardData",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/agency/getAgencyDashboardData",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "agency",
+                "getAgencyDashboardData"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchAgencyHosts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "type": "text",
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/agency/fetchAgencyHosts",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "agency",
+                "fetchAgencyHosts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Moderation",
+      "item": [
+        {
+          "name": "freezeUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "888"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/moderator/moderator_freezeUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "moderator",
+                "moderator_freezeUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unFreezeUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "user_id",
+                  "value": "101"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/moderator/moderator_unFreezeUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "moderator",
+                "moderator_unFreezeUser"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deletePost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/moderator/moderator_deletePost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "moderator",
+                "moderator_deletePost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "story_id",
+                  "value": "789"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/moderator/moderator_deleteStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "moderator",
+                "moderator_deleteStory"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "fetchActivityNotifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "type": "text",
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/fetchActivityNotifications",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "fetchActivityNotifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchAdminNotifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "type": "text",
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/fetchAdminNotifications",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "fetchAdminNotifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pushNotificationToSingleUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": {\n    \"token\": \"TARGET_FCM_TOKEN\",\n    \"notification\": {\"title\": \"Hello\", \"body\": \"World\"},\n    \"data\": {\"type\": \"chat\"}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/pushNotificationToSingleUser",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "pushNotificationToSingleUser"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "fetchReelPostsByMusic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "music_id",
+                  "value": "101"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchReelPostsByMusic",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchReelPostsByMusic"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchStoryByID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchStoryByID",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchStoryByID"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "disLikeStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/disLikeStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "disLikeStory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchStoryLikes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchStoryLikes",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchStoryLikes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostsByLocation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "types",
+                  "value": "1,2,3,4"
+                },
+                {
+                  "key": "place_lat",
+                  "value": "40.7128"
+                },
+                {
+                  "key": "place_lon",
+                  "value": "-74.0060"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostsByLocation",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostsByLocation"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchUserPosts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "user_id",
+                  "value": "123"
+                },
+                {
+                  "key": "types",
+                  "value": "2,3,4"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchUserPosts",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchUserPosts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostsByHashtag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "hashtag",
+                  "value": "vibe"
+                },
+                {
+                  "key": "types",
+                  "value": "1,2,3,4"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostsByHashtag",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostsByHashtag"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchSavedPosts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "types",
+                  "value": "1,2,3,4"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchSavedPosts",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchSavedPosts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pinPost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/pinPost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "pinPost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unpinPost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/unpinPost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "unpinPost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "editPost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "post_id",
+                  "value": "999",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated description",
+                  "type": "text"
+                },
+                {
+                  "key": "can_comment",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/editPost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "editPost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "increaseShareCount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/increaseShareCount",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "increaseShareCount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unSavePost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/unSavePost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "unSavePost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "likeComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "comment_id",
+                  "value": "456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/likeComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "likeComment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "disLikeComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "comment_id",
+                  "value": "456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/disLikeComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "disLikeComment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pinComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "comment_id",
+                  "value": "456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/pinComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "pinComment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "comment_id",
+                  "value": "456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/deleteComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "deleteComment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCommentReply",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "reply_id",
+                  "value": "789"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/deleteCommentReply",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "deleteCommentReply"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostCommentReplies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "comment_id",
+                  "value": "456"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostCommentReplies",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostCommentReplies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "viewStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/viewStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "viewStory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/deleteStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "deleteStory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "likeStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/likeStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "likeStory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchStoryLikes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "story_id",
+                  "value": "555"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchStoryLikes",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchStoryLikes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMusicExplore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchMusicExplore",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchMusicExplore"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchMusicByCategories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "category_id",
+                  "value": "5"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchMusicByCategories",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchMusicByCategories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchSavedMusics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchSavedMusics",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchSavedMusics"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchExplorePageData",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchExplorePageData",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchExplorePageData"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostsDiscover",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "types",
+                  "value": "1,2,3,4"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "start",
+                  "value": "0"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostsDiscover",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostsDiscover"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostById",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostById",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostById"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostsFollowing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "types",
+                  "value": "1,2,3,4"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostsFollowing",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostsFollowing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostsNearBy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "place_lat",
+                  "value": "40.7128"
+                },
+                {
+                  "key": "place_lon",
+                  "value": "-74.0060"
+                },
+                {
+                  "key": "types",
+                  "value": "1,2,3,4"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostsNearBy",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostsNearBy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "likePost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/likePost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "likePost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "disLikePost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/disLikePost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "disLikePost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "savePost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/savePost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "savePost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "increaseViewsCount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/increaseViewsCount",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "increaseViewsCount"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchPostComments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{YOUR_SESSION_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "60",
+                  "type": "text"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "last_item_id",
+                  "value": "-1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchPostComments",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchPostComments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addPostComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                },
+                {
+                  "key": "comment",
+                  "value": "This is amazing!"
+                },
+                {
+                  "key": "type",
+                  "value": "1"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/addPostComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "addPostComment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "replyToComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "comment_id",
+                  "value": "456"
+                },
+                {
+                  "key": "reply",
+                  "value": "Agreed!"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/replyToComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "replyToComment"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "description",
+                  "value": "Story moment",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/createStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "createStory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fetchStory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/fetchStory",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "fetchStory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "serchMusic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "keyword",
+                  "value": "pop"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/serchMusic",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "serchMusic"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addUserMusic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "My Track",
+                  "type": "text"
+                },
+                {
+                  "key": "artist",
+                  "value": "Me",
+                  "type": "text"
+                },
+                {
+                  "key": "duration",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "sound",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/addUserMusic",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "addUserMusic"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deletePost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/deletePost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "deletePost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reportPost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                },
+                {
+                  "key": "reason",
+                  "value": "Inappropriate"
+                },
+                {
+                  "key": "description",
+                  "value": "Detailed reason here"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/misc/reportPost",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "misc",
+                "reportPost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "markPostNotInterested",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "post_id",
+                  "value": "999"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/markPostNotInterested",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "markPostNotInterested"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "searchPosts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "keyword",
+                  "value": "test"
+                },
+                {
+                  "type": "text",
+                  "key": "types",
+                  "value": "video"
+                },
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/searchPosts",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "searchPosts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "searchHashtags",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "keyword",
+                  "value": "fitness"
+                },
+                {
+                  "type": "text",
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/searchHashtags",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "searchHashtags"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "unPinComment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "comment_id",
+                  "value": "456"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/post/unPinComment",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "post",
+                "unPinComment"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "settings & util",
+      "item": [
+        {
+          "name": "fetchSettings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              }
+            ],
+            "url": {
+              "raw": "https://secure.buzzit.in/api/settings/fetchSettings",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "settings",
+                "fetchSettings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ip-api",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://ip-api.com/json/",
+              "protocol": "http",
+              "host": [
+                "ip-api",
+                "com"
+              ],
+              "path": [
+                "json",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "uploadFileGivePath",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "type": "file",
+                  "key": "file",
+                  "src": "/path/to/your/file.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/settings/uploadFileGivePath",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "settings",
+                "uploadFileGivePath"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteFile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "retry123"
+              },
+              {
+                "key": "authtoken",
+                "value": "{{YOUR_SESSION_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "type": "text",
+                  "key": "filePath",
+                  "value": "uploads/user/123/file.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://secure.buzzit.in/api/settings/deleteFile",
+              "protocol": "https",
+              "host": [
+                "secure",
+                "buzzit",
+                "in"
+              ],
+              "path": [
+                "api",
+                "settings",
+                "deleteFile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "places: searchText",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"textQuery\": \"New York\",\n  \"maxResultCount\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://places.googleapis.com/v1/places:searchText?fields=*",
+              "protocol": "https",
+              "host": [
+                "places",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "places:searchText"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "place: searchNearby",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_GOOGLE_PLACE_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"includedTypes\": [\"restaurant\", \"cafe\"],\n  \"maxResultCount\": 10,\n  \"locationRestriction\": {\n    \"circle\": {\n      \"center\": {\"latitude\": 40.7128, \"longitude\": -74.0060},\n      \"radius\": 500.0\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://places.googleapis.com/v1/places:searchNearby?fields=*",
+              "protocol": "https",
+              "host": [
+                "places",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "places:searchNearby"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 1. Parse the JSON response",
+              "const response = pm.response.json();",
+              "",
+              "// 2. Check if the login was successful and the token exists",
+              "if (response.status === true && response.data.token) {",
+              "    ",
+              "    const authToken = response.data.token.auth_token;",
+              "",
+              "    // 3. Set the collection variable",
+              "    pm.collectionVariables.set(\"YOUR_SESSION_TOKEN\", authToken);",
+              "    ",
+              "    console.log(\"Auth Token has been updated successfully.\");",
+              "} else {",
+              "    console.error(\"Login failed or token missing from response.\");",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "retry123"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "type": "text",
+              "key": "identity",
+              "value": "USER_UNIQUE_ID"
+            },
+            {
+              "type": "text",
+              "key": "login_method",
+              "value": "email"
+            },
+            {
+              "type": "text",
+              "key": "fullname",
+              "value": "John Doe"
+            },
+            {
+              "type": "text",
+              "key": "username",
+              "value": "johndoe123"
+            },
+            {
+              "type": "text",
+              "key": "user_email",
+              "value": "hy8ridop0008@gmail.com"
+            },
+            {
+              "type": "text",
+              "key": "device_token",
+              "value": "DUMMY_FCM_TOKEN"
+            },
+            {
+              "type": "text",
+              "key": "device",
+              "value": "0"
+            },
+            {
+              "type": "text",
+              "key": "password",
+              "value": "securepassword"
+            },
+            {
+              "type": "text",
+              "key": "dob",
+              "value": "1995-01-01"
+            },
+            {
+              "type": "text",
+              "key": "gender",
+              "value": "male"
+            },
+            {
+              "type": "file",
+              "key": "profile_photo",
+              "value": null
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://secure.buzzit.in/api/user/logInUser",
+          "protocol": "https",
+          "host": [
+            "secure",
+            "buzzit",
+            "in"
+          ],
+          "path": [
+            "api",
+            "user",
+            "logInUser"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fake Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "retry123"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "type": "text",
+              "key": "identity",
+              "value": "hy8ridop0008@gmail.com"
+            },
+            {
+              "type": "text",
+              "key": "password",
+              "value": "abcdA99@"
+            },
+            {
+              "type": "text",
+              "key": "device_token",
+              "value": "DUMMY_FCM_TOKEN"
+            },
+            {
+              "type": "text",
+              "key": "device",
+              "value": "0"
+            },
+            {
+              "type": "text",
+              "key": "login_method",
+              "value": "email"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://secure.buzzit.in/api/user/logInFakeUser",
+          "protocol": "https",
+          "host": [
+            "secure",
+            "buzzit",
+            "in"
+          ],
+          "path": [
+            "api",
+            "user",
+            "logInFakeUser"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "YOUR_SESSION_TOKEN",
+      "value": ""
+    }
+  ]
+}
